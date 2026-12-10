@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>의류 제작 견적문의</title>
+<meta name="claude:search" content="의류 주문제작 업체의 고객용 원페이지 사이트 시안입니다. 제작 품목, 제작 사례, 진행 과정, 자주 묻는 질문을 보고 견적 문의 양식을 채워 이메일로 보낼 수 있습니다. 흰 바탕에 다크브라운 글씨의 미니멀한 디자인입니다. 단체복, OEM, 굿즈 제작 견적 상담 랜딩페이지.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday business, quiet and minimal, friendly for first-time customers
+   IDEA a garment work order (작업지시서): fine-line flat sketches, stitch marks, hang tags
+   PICTURE a strip of four garment flat sketches on a pale linen board under the title
+   COLOUR white ground, dark brown ink and fields, warm linen panels, tan stitch accent
+   TYPE Noto Sans KR 700 display + Noto Sans KR 400 text
+   LAYOUT laptop: title and CTA across the top, sketch board full width below; phone: stacked, sketches 2x2 */
+:root{color-scheme:light;--bg:light-dark(#ffffff,#14100d);--ink:light-dark(#2b1f18,#f1ebe5);--mute:light-dark(#7a6b61,#b3a69c);--ind:light-dark(#3b2a20,#2a1e17);--ind2:light-dark(#6b4e3d,#c9a88f);--chalk:light-dark(#a07a5c,#c9a88f);--paper:light-dark(#f6f2ee,#1f1915);--line:light-dark(#e6ded6,#3a2f28);--card:light-dark(#ffffff,#1a1512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Noto Sans KR",sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:19px}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%}
+.band{padding-block:clamp(40px,5vw,80px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.ph{text-decoration:underline dotted var(--chalk) 2px;text-underline-offset:4px}
+.note{font-size:13px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:4px;border:0;font:700 16px "Noto Sans KR",sans-serif;text-decoration:none;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-within,summary:focus-visible{outline:2px solid var(--ind2);outline-offset:2px}
+.b1{background:var(--ind);color:#fff}
+.b1:hover{background:#5a4133}
+.btn:disabled{background:#cfc6bf;color:#fff;cursor:not-allowed}
+.b2{background:#fee500;color:#191600}
+.b2:hover{background:#f2d900}
+.b3{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);color:var(--ink);padding:0 max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{font:700 19px "Noto Sans KR",sans-serif;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo img{width:auto;height:48px;display:block}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+/* hero */
+.hero{background:var(--bg);color:var(--ink);padding-top:clamp(28px,4vw,56px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.15}
+.hero p.lead{font-size:18px;color:var(--mute);font-weight:300;margin-top:16px;max-width:36em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.board{margin-top:clamp(32px,4vw,56px);background:#f6f2ee;padding:clamp(20px,3vw,40px) clamp(12px,3vw,32px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;color:#2b1f18;margin-bottom:clamp(40px,5vw,80px)}
+.sk{text-align:center}
+.sk svg{width:100%;height:auto;max-height:230px;display:block;margin:0 auto}
+.sk b{display:inline-block;margin-top:8px;font-size:14px;font-weight:500;color:#5a4a40;letter-spacing:.01em}
+.sk .g{fill:#fff;stroke:#3b2a20;stroke-width:1.6;stroke-linejoin:round}
+.sk .sh{fill:#3b2a20;opacity:.06}
+.sk .st{fill:none;stroke:#a07a5c;stroke-width:1.2;stroke-dasharray:4 4}
+.sk .ms{stroke:#a07a5c;stroke-width:1.4;fill:none}
+.sk .ms2{fill:#a07a5c}
+@media(prefers-reduced-motion:no-preference){.sk svg{transition:transform .25s}.sk:hover svg{transform:translateY(-6px) rotate(-2deg)}}
+/* sections */
+.head{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.head p{color:var(--mute);max-width:34em}
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.who article{background:transparent;border-top:1px solid var(--ink);padding:24px 0 0;display:grid;gap:10px;align-content:start}
+
+.who h3{font-size:18px;line-height:1.45;font-weight:700}
+.who p{color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tags span{border:1px solid var(--line);border-radius:4px;padding:6px 14px;font-size:15px;background:var(--card)}
+/* cases */
+.paper{background:var(--paper)}
+.filt{display:flex;flex-wrap:wrap;gap:8px}
+.filt button{min-height:44px;padding:0 18px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "Noto Sans KR",sans-serif;cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--ind);border-color:var(--ind);color:#fff}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,20px)}
+.case{margin:0;background:#fff}
+.case img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#fff}
+.case figcaption{padding:10px 4px 4px;font-size:15px;color:var(--ink);text-align:center}
+.case{background:var(--card);overflow:hidden}
+.case .ph-img{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.case .ph-img svg{width:62%;height:auto}
+.case .ph-img img{width:100%;height:100%;object-fit:cover;display:block}
+.case .ph-img i{position:absolute;left:10px;top:10px;font-style:normal;font-size:13px;background:#ffffffe6;color:#2b1f18;border-radius:3px;padding:2px 8px}
+.case .tx{padding:14px 16px 18px;display:grid;gap:6px}
+.case dl{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;font-size:14px;color:var(--mute)}
+.case dt{display:inline}.case dd{display:inline;margin:0 0 0 4px;color:var(--ink);white-space:nowrap}
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.steps li{padding:0 14px 0 0;position:relative}
+.steps .dot{width:52px;height:52px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink);color:var(--ink);display:grid;place-items:center;font:500 18px "Noto Sans KR",sans-serif;position:relative;z-index:1}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:52px;right:0;top:25px;border-top:1px dashed var(--chalk)}
+.steps h3{margin:16px 0 6px}
+.steps p{color:var(--mute);font-size:15px}
+.steps small{display:inline-block;margin-top:8px;font-size:13px;color:var(--ind2);font-weight:700}
+.prep{margin-top:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.prep div{border-top:1px solid var(--line);padding-top:12px}
+.prep p{color:var(--mute);font-size:15px}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:700;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:24px;color:var(--chalk)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 18px;color:var(--mute)}
+/* form */
+.quote{background:var(--paper);color:var(--ink)}
+.quote .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.quote .side p{color:var(--mute);margin-top:14px}
+.quote .side .contact{margin-top:28px;display:grid;gap:10px}
+.quote .side .contact div{border-bottom:1px solid var(--line);padding:12px 0}
+.quote .side .contact span{display:block;font-size:13px;color:var(--mute)}
+form{background:var(--card);color:var(--ink);border-radius:4px;padding:clamp(20px,3vw,36px);display:grid;gap:22px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label,.lbl{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.req{color:var(--chalk)}
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=number],select,textarea{width:100%;font:16px "Noto Sans KR",sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);min-height:48px}
+textarea{min-height:120px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--line);font-size:15px;background:var(--bg)}
+.chip input:checked+span{background:var(--ind);border-color:var(--ind);color:#fff}
+.sizes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.sizes label{font-weight:500;font-size:13px;text-align:center;margin:0}
+.sizes input{text-align:center;padding:10px 4px;margin-top:4px}
+.total{margin-top:10px;font-size:15px}
+.wl{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.wl label{margin:0}
+.mini{display:inline-flex!important;align-items:center;gap:6px;font-size:13px!important;font-weight:500!important;color:var(--mute);cursor:pointer}
+.mini input{width:18px;height:18px;accent-color:var(--ind);margin:0}
+.kk{margin-top:8px}
+.sty+.sty{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
+.sty-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sty-h h4{margin:0;font-size:16px}
+.sty-del{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--mute);font:500 14px "Noto Sans KR",sans-serif;cursor:pointer}
+.sty-del:hover{color:#c62828;border-color:#c62828}
+.sty:only-child .sty-del{display:none}
+.blk{margin-top:16px}
+.sty-foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:18px}
+.sty-foot .total{margin:0}
+.b5{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.b5:hover{background:var(--paper)}
+.qty{border:1px solid var(--line);border-radius:4px;padding:18px;margin:-8px 0 0}
+.qty[disabled]{opacity:.45}
+.qty:not([disabled]) .qoff{display:none}
+.qty .qoff{margin-top:10px}
+.total b{color:var(--ind);font-size:20px}
+.drop{border:1px dashed var(--chalk);border-radius:4px;padding:18px;text-align:center;color:var(--mute);position:relative}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:4px;border:1px solid var(--line);display:block}
+.th{position:relative}
+.th-f{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border:1px solid var(--line);border-radius:4px;font-size:11px;padding:4px;text-align:center;overflow:hidden;word-break:break-all;background:var(--paper)}
+.th-x{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:0;background:var(--ind);color:#fff;font-size:12px;line-height:26px;padding:0;cursor:pointer}
+.th-x:hover{background:#c62828}
+.drop{z-index:0}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.agree input{width:22px;height:22px;margin-top:2px;accent-color:var(--ind)}
+.bad input:not([type=checkbox]),.bad textarea,.bad select,input.bad,textarea.bad,.drop.bad,.chips.bad span{border-color:#c62828!important;background:#fdf1f0}
+.bad>label,.bad>.lbl,.bad.agree,.bad .lbl,.mini.bad{color:#c62828}
+.err{color:#b3261e;font-size:14px;font-weight:700;min-height:1em}
+.done{display:none;background:var(--card);color:var(--ink);border-radius:4px;padding:clamp(20px,3vw,36px)}
+.done.on{display:grid;gap:14px}
+.done pre{white-space:pre-wrap;background:var(--paper);border-radius:12px;padding:16px;font:15px/1.7 "Noto Sans KR",sans-serif;margin:0}
+.done .acts{display:flex;flex-wrap:wrap;gap:10px}
+.b4{background:var(--paper);color:var(--ink)}
+.consent{display:grid;gap:8px}
+.consent details{border:1px solid var(--line);border-radius:4px;padding:0 14px}
+.consent summary{padding:10px 28px 10px 0;font-weight:500;font-size:14px}
+.consent summary::after{top:4px}
+.consent details p{font-size:14px;padding-bottom:14px}
+.ptab{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}
+.ptab th,.ptab td{border-top:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.ptab th{width:8.5em;font-weight:700;white-space:nowrap}
+dialog#privacy{border:0;border-radius:6px;padding:0;max-width:min(720px,calc(100vw - 32px));max-height:85vh;color:var(--ink);background:var(--bg)}
+dialog#privacy::backdrop{background:#2b1f1899}
+.pv{padding:clamp(20px,4vw,36px);font-size:15px}
+.pv-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.pv h2{font-size:26px}
+.pv h3{font-size:16px;margin:20px 0 6px}
+.pv p{color:var(--mute)}
+.pv-x{width:44px;height:44px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+footer{background:#2b1f18;color:#d9cdc4;font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+footer b{color:#fff;font:700 18px "Noto Sans KR",sans-serif;display:block;margin-bottom:6px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:20;border-radius:999px;box-shadow:0 4px 14px #0002}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr);gap:22px}.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 16px;padding:0}.steps li>*:not(.dot){grid-column:2}.steps .dot{grid-row:1/span 3}.steps h3{margin:12px 0 4px}.steps li:not(:last-child)::before{left:25px;right:auto;top:52px;bottom:-22px;border-top:0;border-left:1px dashed var(--chalk)}.prep{grid-template-columns:repeat(2,minmax(0,1fr))}.faq,.quote .grid{grid-template-columns:minmax(0,1fr)}.links{display:none}nav .btn{margin-left:auto}}
+@media(max-width:760px){.hero .top{grid-template-columns:minmax(0,1fr)}.cta{justify-content:flex-start}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.who{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.who{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.sizes{grid-template-columns:repeat(4,minmax(0,1fr))}.prep{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="tee" d="M62 34 L86 24 Q100 38 114 24 L138 34 L176 66 L156 88 L140 76 L140 184 L60 184 L60 76 L44 88 L24 66 Z"/>
+    <path id="hood" d="M64 46 L82 34 L118 34 L136 46 L172 156 L152 163 L138 96 L138 186 L62 186 L62 96 L48 163 L28 156 Z"/>
+    <path id="jk" d="M62 38 L86 28 L100 46 L114 28 L138 38 L174 156 L154 163 L140 98 L140 188 L60 188 L60 98 L46 163 L26 156 Z"/>
+    <path id="cap" d="M46 132 Q48 62 100 60 Q152 62 154 132 Z"/>
+  </defs>
+</svg>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="#top"><img src="img/logo.png" alt="" width="28" height="48"><span>라인크래프트</span></a>
+    <div class="links">
+      <a href="#items">제작 품목</a><a href="#cases">제작 사례</a><a href="#process">진행 과정</a><a href="#faq">자주 묻는 질문</a>
+    </div>
+    <a class="btn b1" href="#quote">견적 문의</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="in">
+    <div class="top">
+      <div>
+        <h1>어렵기만 한 의류 제작,<br>당신의 든든한 파트너가 되어 드립니다</h1>
+        <p class="lead">의류 제작에 대한 모든 것, 아래 양식에 원하는 복종을 적어주세요. 견적문의 버튼 및 카카오톡 상담을 통해 문의 주시면 영업일 기준 24시간 내로 담당자가 확인하여 연락드립니다.</p>
+      </div>
+      <div class="cta">
+        <a class="btn b1" href="#quote">견적 문의하기</a>
+        <a class="btn b2" href="https://open.kakao.com/o/scgxmN0i" target="_blank" rel="noopener" id="kakao1">카카오톡 상담</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="items">
+  <div class="in">
+    <div class="head">
+      <h2>이런 분들의 옷을 만들어요</h2>
+    </div>
+    <div class="who">
+      <article><h3>“브랜드를 막 시작했는데, 어디서부터 해야 할지 막막해요”</h3><p>품목별 적정 원단 선정 및 생산까지 처음이신 분도 따라오실 수 있게 단계별로 안내해 드려요.</p></article>
+      <article><h3>“디자인 구상은 있는데, 어떻게 표현해야 할지 모르겠어요”</h3><p>손 스케치나 참고 사진만 있어도 괜찮아요. 상담하면서 작업이 가능하도록 작업지시서로 정리해 드려요.</p></article>
+      <article><h3>“수량이 적어서 생산을 맡기기 어려워요”</h3><p>적은 수량도 먼저 문의해 주세요. 품목과 방식에 맞춰 가능한 방법을 찾아 드려요.</p></article>
+      <article><h3>“지역이 멀어서 의류 제작이 번거로워요”</h3><p>상담부터 샘플 확인, 납품까지 카카오톡과 택배로 진행할 수 있어요.</p></article>
+    </div>
+    <div class="tags" aria-label="제작 품목">
+      <span>다운</span><span>핸드메이드 디자인</span><span>코트</span><span>자켓</span><span>원피스</span><span>블라우스</span><span>스커트</span><span>팬츠</span><span>반팔 티셔츠</span><span>긴팔 티셔츠</span><span>맨투맨</span><span>후드티</span><span>후드집업</span><span>모자</span><span>가방</span>
+    </div>
+      </div>
+</section>
+
+<section class="band paper" id="cases">
+  <div class="in">
+    <div class="head">
+      <h2>제작 사례</h2>
+      <p>라인크래프트 자체제작 상품</p>
+    </div>
+    <div class="cases" id="cases-list"></div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="in">
+    <div class="head">
+      <h2>이렇게 진행돼요</h2>
+    </div>
+    <ol class="steps">
+      <li><div class="dot">1</div><h3>견적 문의</h3><p>아래 양식이나 카카오톡으로 원하는 옷, 수량, 납기를 알려주세요.</p></li>
+      <li><div class="dot">2</div><h3>상담 · 가견적</h3><p>원단과 제작에 참고되는 레퍼런스를 확인하여 예상 금액을 안내해 드립니다.<br><span class="note">제작에 들어가는 부가적인 부분은 비용 별도입니다. (예: 심지, 실 등)</span></p><small>문의 후 영업일 기준 24시간 내 연락</small></li>
+      <li><div class="dot">3</div><h3>확정 · 작업지시서</h3><p>디자인, 샘플 수량 또는 생산 수량을 확정하고 작업지시서를 토대로 함께 확인해요.</p></li>
+      <li><div class="dot">4</div><h3>샘플 확인</h3><p>샘플 확인 후 패턴 수정 및 요척, 그레이딩, 예상 생산 수량을 확인한 뒤 최종 공임을 산출해요.</p></li>
+      <li><div class="dot">5</div><h3>생산 · 납품</h3><p>생산 진행 과정 중 담당자가 모니터링하여 시야게, 완성, 검사를 거쳐 원하시는 곳으로 보내드려요.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band paper" id="faq">
+  <div class="in faq">
+    <div><h2>자주 묻는 질문</h2></div>
+    <div>
+      <details open><summary>최소 몇 장부터 만들 수 있나요?</summary><p>최소 수량(MOQ) 20장부터 진행해요. 수량이 많아질수록 제작 공임비는 내려가요.</p></details>
+      <details><summary>가격은 얼마인가요?</summary><p>복종이 무엇인지, 디테일은 어떤 것이 있는지, 수량은 얼마나 진행하는지에 따라 공임비는 변동돼요.</p></details>
+      <details><summary>디자인이 없어도 되나요?</summary><p>네. 참고 사진이나 원하는 느낌만 알려주셔도 상담하면서 함께 정리할 수 있어요.</p></details>
+      <details><summary>제작 기간은 얼마나 걸리나요?</summary><p>품목과 수량, 샘플 여부에 따라 달라요. 상세 내용에 희망 납기를 적어주시면 가능 여부부터 먼저 말씀드려요.</p></details>
+      <details><summary>샘플을 먼저 받아볼 수 있나요?</summary><p>라인크래프트는 샘플 전 가봉을 1회 진행하는 것을 원칙으로 하고 있어요. 가봉을 원하지 않으시면 생략하고 진행하셔도 괜찮아요.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band quote" id="quote">
+  <div class="in grid">
+    <div class="side">
+      <h2>견적 문의</h2>
+      <p>아는 만큼만 적어주셔도 괜찮아요. 내용을 확인한 뒤 남겨주신 연락처로 연락드릴게요.</p>
+      <div class="contact">
+        <div><span>카카오톡 오픈채팅</span><b><a href="https://open.kakao.com/o/scgxmN0i" target="_blank" rel="noopener">오픈채팅방 바로가기</a></b></div>
+        <div><span>이메일</span><b>linecraft_contact@naver.com</b></div>
+      </div>
+    </div>
+    <div>
+      <form id="qf" novalidate>
+        <div class="row">
+          <div><label for="f-name">이름 / 단체·브랜드명 <span class="req">*</span></label><input type="text" id="f-name" autocomplete="name" placeholder="예: 김민수 / 브랜드이름"></div>
+          <div><label for="f-tel">연락처 <span class="req">*</span></label><input type="tel" id="f-tel" autocomplete="tel" placeholder="010-1234-5678"></div>
+        </div>
+        <div class="row">
+          <div><label for="f-email">이메일 <span class="req">*</span></label><input type="email" id="f-email" autocomplete="email" placeholder="견적서를 받을 메일"></div>
+          <div><label for="f-kakao">카카오톡 ID <span class="note" style="font-weight:400">필수 입력 항목이 아닙니다</span></label><input type="text" id="f-kakao" placeholder="선택 입력"><label class="mini kk"><input type="checkbox" id="f-kakao-ok">(선택) 카카오톡 ID 수집·이용에 동의합니다</label></div>
+        </div>
+        <div><span class="lbl">품목 <span class="req">*</span> <span class="note">여러 개 선택할 수 있어요</span></span>
+          <div class="chips" id="f-items"></div></div>
+        <label class="agree" style="font-weight:700"><input type="checkbox" id="f-prod"><span>생산만 의뢰하시는 건가요? <span class="note" style="font-weight:400">패턴, 디자인, 원단이 정해져 있다면 체크해 주세요</span></span></label>
+        <fieldset class="qty" id="f-qty" disabled>
+          <div id="styles"></div>
+          <div class="sty-foot"><button type="button" class="btn b5" id="add-style">+ 스타일 추가</button><p class="total" id="all-total">전체 수량 <b id="f-total">0</b>장</p></div>
+          <p class="note qoff">위 항목을 체크하면 스타일별로 디자인 컬러 수, 희망 공임, 도식화·견본 사진, 사이즈별 수량을 입력할 수 있어요</p>
+        </fieldset>
+        <div>
+          <div><label for="f-design">디자인 준비 상태</label>
+            <select id="f-design"><option>완성된 디자인 파일이 있어요</option><option>로고나 스케치 정도만 있어요</option><option>참고 사진만 있어요</option><option>아직 없어요, 함께 정하고 싶어요</option></select></div>
+        </div>
+        <div><span class="lbl">참고 이미지 <span class="req">*</span></span>
+          <div class="drop"><input type="file" id="f-files" accept="image/*" multiple aria-label="참고 이미지 올리기">이미지를 끌어다 놓거나 눌러서 올려주세요</div>
+          <div class="thumbs" id="f-thumbs"></div></div>
+        <div><label for="f-msg">상세 내용 <span class="req">*</span></label><textarea id="f-msg" placeholder="원하는 느낌, 색상, 예산 등을 자유롭게 적어주세요"></textarea></div>
+        <div class="consent">
+          <label class="agree"><input type="checkbox" id="f-agree"><span>개인정보 수집·이용 안내를 확인했습니다. <span class="req">*</span></span></label>
+          <details><summary>내용 보기</summary>
+            <table class="ptab"><tbody>
+              <tr><th>수집·이용 목적</th><td>견적 상담, 문의 내용 확인 및 회신</td></tr>
+              <tr><th>필수 항목</th><td>이름(단체·브랜드명), 연락처, 이메일, 문의 내용<br><span class="note">고객이 요청한 견적 상담(계약 체결 전 조치)에 필요한 정보로, 개인정보 보호법 제15조 제1항 제4호에 따라 별도 동의 없이 처리합니다.</span></td></tr>
+              <tr><th>선택 항목</th><td>카카오톡 ID<br><span class="note">입력란 아래 선택 동의에 체크하신 경우에만 처리합니다.</span></td></tr>
+              <tr><th>보유·이용 기간</th><td>상담 완료 후 1년간 보관 후 지체 없이 파기</td></tr>
+              <tr><th>국외 이전</th><td>문의 내용은 이메일 전달을 위해 국외 서비스(Web3Forms)를 거칩니다. 자세한 내용은 개인정보처리방침 5항을 확인해 주세요.</td></tr>
+            </tbody></table>
+            <p>필수 항목은 견적 상담에 꼭 필요한 정보라 입력하지 않으시면 문의 접수가 어렵습니다. 선택 항목은 동의하지 않으셔도 문의하실 수 있어요. 자세한 내용은 <a href="#" class="open-privacy">개인정보처리방침</a>을 확인해 주세요.</p>
+          </details>
+        </div>
+        <p class="err" id="f-err" role="alert"></p>
+        <button class="btn b1" type="submit" id="send" disabled>견적 문의 보내기</button>
+      </form>
+      <div class="done" id="done" aria-live="polite">
+        <h3 id="done-h">문의가 접수됐어요</h3>
+        <p class="note" id="done-p">확인 후 남겨주신 연락처로 연락드릴게요. 보내신 내용은 아래와 같아요.</p>
+        <pre id="done-text"></pre>
+        <div class="acts"><a class="btn b1" id="mail" href="#" hidden>메일로 보내기</a><button class="btn b4" type="button" id="copy">내용 복사</button><button class="btn b4" type="button" id="edit">다시 수정하기</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in">
+    <div><b>라인크래프트</b>주소 서울특별시 중구 동호로20길 86</div>
+    <div>이메일 linecraft_contact@naver.com<br><a href="#" class="open-privacy" style="color:#fff;font-weight:700">개인정보처리방침</a></div>
+  </div>
+</footer>
+
+<dialog id="privacy" aria-labelledby="pv-h">
+  <div class="pv">
+    <div class="pv-top"><h2 id="pv-h">개인정보처리방침</h2><button type="button" class="pv-x" id="pv-close" aria-label="닫기">✕</button></div>
+    <p>라인크래프트(이하 "회사")는 「개인정보 보호법」에 따라 고객의 개인정보를 보호하고 관련 고충을 원활하게 처리하기 위해 다음과 같이 개인정보처리방침을 둡니다.</p>
+    <h3>1. 처리 목적</h3><p>견적 문의 접수, 상담 및 회신을 위해 개인정보를 처리합니다. 목적이 바뀌는 경우 법에 따라 필요한 조치(별도 동의 등)를 이행합니다.</p>
+    <h3>2. 처리 항목 및 법적 근거</h3><p>필수: 이름(단체·브랜드명), 연락처, 이메일, 문의 내용(품목, 수량, 디자인 컬러 수, 희망 공임, 상세 내용 등). 고객이 요청한 견적 상담(계약 체결 전 조치)에 필요한 정보로, 「개인정보 보호법」 제15조 제1항 제4호에 따라 동의 없이 처리합니다.<br>선택: 카카오톡 ID. 고객이 동의한 경우에만 처리합니다(같은 법 제15조 제1항 제1호).<br>첨부한 이미지·파일은 이메일로 전송되지 않으며, 필요하면 상담 과정에서 따로 받습니다.</p>
+    <h3>3. 보유 및 이용 기간</h3><p>상담 완료 후 1년간 보관하며, 기간이 끝나면 지체 없이 파기합니다. 다른 법령에서 보관을 정한 경우에는 그 기간 동안 보관합니다.</p>
+    <h3>4. 파기 절차 및 방법</h3><p>보유 기간이 지난 정보는 전자 파일은 복구할 수 없는 방법으로 삭제하고, 종이 문서는 분쇄하거나 소각합니다.</p>
+    <h3>5. 처리 위탁 및 국외 이전</h3><p>회사는 문의 양식의 내용을 회사 이메일로 전달하기 위해 아래와 같이 개인정보 처리를 위탁하며, 이 과정에서 개인정보가 국외로 이전됩니다. 이는 고객의 견적 문의(계약 체결 전 상담)를 처리하는 데 필요한 경우로, 「개인정보 보호법」 제28조의8 제1항 제3호에 따라 이 방침으로 공개합니다.</p>
+    <table class="ptab"><tbody>
+      <tr><th>이전받는 자</th><td>Web3Creative (Web3Forms 운영사), 연락처: web3forms.com 고객지원</td></tr>
+      <tr><th>이전 국가</th><td>인도(운영사 소재지), 미국·독일·핀란드 등 (서버 및 하위 처리업체: Amazon Web Services, Cloudflare, Hetzner 등)</td></tr>
+      <tr><th>이전 시기·방법</th><td>고객이 문의 양식을 보내는 즉시 네트워크를 통해 전송</td></tr>
+      <tr><th>이전 항목</th><td>문의 양식에 입력한 내용 전부 (이름·단체명, 연락처, 이메일, 카카오톡 ID, 품목, 수량, 상세 내용 등)</td></tr>
+      <tr><th>이용 목적</th><td>문의 내용을 회사 이메일로 전달</td></tr>
+      <tr><th>보유·이용 기간</th><td>Web3Forms 정책에 따라 최대 3년 보관 후 삭제</td></tr>
+      <tr><th>거부 방법·효과</th><td>국외 이전을 원하지 않으시면 문의 양식 대신 카카오톡 오픈채팅이나 이메일(linecraft_contact@naver.com)로 직접 문의하실 수 있으며, 이 경우 국외 이전은 일어나지 않습니다.</td></tr>
+    </tbody></table>
+    <p>회사는 위 목적 외에 개인정보를 제3자에게 제공하지 않습니다.</p>
+    <h3>6. 안전성 확보 조치</h3><p>회사는 개인정보를 안전하게 관리하기 위해 이메일 계정 접근을 담당자로 제한하고 비밀번호를 안전하게 관리하며, 보유 기간이 지난 문의 메일은 지체 없이 삭제합니다. 문의 내용은 암호화된 통신(HTTPS)으로 전송됩니다.</p>
+    <h3>7. 자동 수집 장치(쿠키 등)</h3><p>회사는 쿠키를 사용하지 않습니다. 다만 문의 양식에 작성 중인 내용은 다시 방문했을 때 이어서 쓸 수 있도록 고객의 브라우저(기기)에만 임시 저장되며, 보내기 전에는 회사로 전송되지 않습니다. 브라우저의 사이트 데이터 삭제로 언제든 지울 수 있습니다.</p>
+    <h3>8. 만 14세 미만 아동</h3><p>회사는 만 14세 미만 아동의 견적 문의를 받지 않으며, 해당 아동의 개인정보를 수집하지 않습니다.</p>
+    <h3>9. 정보주체의 권리</h3><p>고객은 언제든지 자신의 개인정보 열람, 정정, 삭제, 처리 정지를 요청할 수 있으며, 아래 연락처로 요청하시면 지체 없이 조치합니다.</p>
+    <h3>10. 개인정보 보호책임자</h3><p>책임자: 라인크래프트 고객상담 담당<br>이메일: linecraft_contact@naver.com</p>
+    <h3>11. 권익 침해 구제</h3><p>개인정보 침해에 대한 상담이 필요하시면 개인정보침해신고센터(국번 없이 118, privacy.kisa.or.kr) 또는 개인정보분쟁조정위원회(1833-6972, www.kopico.go.kr)에 문의하실 수 있습니다.</p>
+    <h3>12. 처리방침의 변경 및 시행일</h3><p>이 방침이 바뀌는 경우 시행 전에 이 사이트에 공지합니다. 이 방침은 2026년 12월 10일부터 적용됩니다.</p>
+  </div>
+</dialog>
+
+<a class="btn b2 fab" href="https://open.kakao.com/o/scgxmN0i" target="_blank" rel="noopener" id="kakao2">카카오톡 상담</a>
+
+<script>
+{
+/* 이메일 접수 설정: web3forms.com 에서 받을 메일 주소로 무료 키를 만들어 ACCESS_KEY 에 넣으면 문의가 그 메일로 옵니다 */
+const ACCESS_KEY='b92e9884-9369-4af7-8c9f-a78d578b1a22';
+const OWNER_EMAIL='linecraft_contact@naver.com';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const cases=[[4,'핸드메이드 코트'],[8,'코트'],[2,'자켓'],[6,'자켓'],[3,'퀼팅 자켓'],[1,'블라우스'],[5,'스커트'],[7,'맨투맨'],[9,'티셔츠']];
+$('#cases-list').innerHTML=cases.map(([i,n])=>`<figure class="case"><img src="img/case-${i}.jpg" alt="${esc(n)} 제작 사례" loading="lazy"><figcaption>${esc(n)}</figcaption></figure>`).join('');
+
+const items=['다운', '핸드메이드 디자인', '코트', '자켓', '원피스', '블라우스', '스커트', '팬츠', '반팔 티셔츠', '긴팔 티셔츠', '맨투맨', '후드티', '후드집업', '모자', '가방', '기타'];
+$('#f-items').innerHTML=items.map((t,i)=>`<label class="chip" style="margin:0;font-weight:500"><input type="checkbox" id="it${i}" value="${esc(t)}"><span>${esc(t)}</span></label>`).join('');
+const sizes=['XS','S','M','L','XL','2XL','3XL'];
+const uploader=(inp,box)=>{
+  let list=[];
+  const setFiles=()=>{try{const dt=new DataTransfer();list.forEach(f=>dt.items.add(f));inp.files=dt.files;}catch(err){}};
+  const render=()=>{
+    box.innerHTML='';
+    list.forEach((f,i)=>{
+      const w=document.createElement('div');w.className='th';
+      let im;if(f.type.startsWith('image/')){im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt=f.name;}else{im=document.createElement('span');im.className='th-f';im.textContent=f.name;}
+      const x=document.createElement('button');x.type='button';x.className='th-x';x.textContent='✕';x.setAttribute('aria-label',f.name+' 삭제');
+      x.addEventListener('click',()=>{list.splice(i,1);setFiles();render();});
+      w.append(im,x);box.appendChild(w);
+    });
+  };
+  inp.addEventListener('change',()=>{list=list.concat([...inp.files].filter(f=>!list.some(g=>g.name===f.name&&g.size===f.size))).slice(0,8);setFiles();render();});
+};
+let sk=0;
+const styleTotal=st=>[...st.querySelectorAll('.s-sz')].reduce((a,i)=>a+(parseInt(i.value,10)||0),0);
+const total=()=>[...document.querySelectorAll('.sty')].reduce((a,st)=>a+styleTotal(st),0);
+const renumber=()=>{document.querySelectorAll('.sty').forEach((st,i)=>st.querySelector('.sn').textContent=i+1);};
+const addStyle=(d={})=>{
+  const k=++sk;const st=document.createElement('section');st.className='sty';
+  st.innerHTML=`<div class="sty-h"><h4>스타일 <span class="sn"></span></h4><button type="button" class="sty-del">스타일 삭제</button></div>
+  <div class="row">
+    <div><label for="c-${k}">디자인 컬러 수 <span class="req">*</span></label><input type="number" class="s-colors" id="c-${k}" min="1" inputmode="numeric" placeholder="예: 2"></div>
+    <div><div class="wl"><label for="w-${k}">희망 공임</label><label class="mini"><input type="checkbox" class="s-finish">완성 포함</label></div><input type="text" class="s-wage" id="w-${k}" placeholder="예: 장당 15,000원"></div>
+  </div>
+  <div class="blk"><span class="lbl">도식화 또는 견본 사진</span>
+    <div class="drop"><input type="file" class="s-sketch" accept="image/*,.pdf,.xls,.xlsx,.ai,.psd" multiple aria-label="도식화, 견본 사진 또는 작업지시서 올리기">도식화나 견본 사진 또는 작업지시서를 끌어다 놓거나 눌러서 올려주세요</div>
+    <div class="thumbs"></div></div>
+  <div class="blk"><span class="lbl">사이즈별 수량 <span class="req">*</span></span>
+    <div class="sizes">${sizes.map(z=>`<label for="sz-${k}-${z}">${z}<input type="number" class="s-sz" data-s="${z}" id="sz-${k}-${z}" min="0" inputmode="numeric" placeholder="0"></label>`).join('')}</div>
+    <p class="total">이 스타일 수량 <b class="s-total">0</b>장</p></div>`;
+  $('#styles').appendChild(st);
+  if(d.colors)st.querySelector('.s-colors').value=d.colors;
+  if(d.wage)st.querySelector('.s-wage').value=d.wage;
+  st.querySelector('.s-finish').checked=!!d.finish;
+  st.querySelectorAll('.s-sz').forEach(i=>{if(d.sz&&d.sz[i.dataset.s])i.value=d.sz[i.dataset.s];});
+  uploader(st.querySelector('.s-sketch'),st.querySelector('.thumbs'));
+  st.querySelector('.sty-del').addEventListener('click',()=>{st.remove();renumber();updTotals();save();});
+  renumber();updTotals();
+  return st;
+};
+const updTotals=()=>{document.querySelectorAll('.sty').forEach(st=>st.querySelector('.s-total').textContent=styleTotal(st));$('#f-total').textContent=total();$('#all-total').style.display=document.querySelectorAll('.sty').length>1?'':'none';};
+$('#styles').addEventListener('input',updTotals);
+$('#add-style').addEventListener('click',()=>{const st=addStyle();st.querySelector('.s-colors').focus();save();});
+
+uploader($('#f-files'),$('#f-thumbs'));
+
+const KEY='quote-draft-v1';
+const fields=['f-name','f-tel','f-email','f-kakao','f-design','f-msg'];
+const styleData=()=>[...document.querySelectorAll('.sty')].map(st=>{const sz={};st.querySelectorAll('.s-sz').forEach(i=>{if(i.value)sz[i.dataset.s]=i.value;});return{colors:st.querySelector('.s-colors').value,wage:st.querySelector('.s-wage').value,finish:st.querySelector('.s-finish').checked,sz};});
+function save(){try{const d={};fields.forEach(id=>d[id]=$('#'+id).value);d.prod=$('#f-prod').checked;d.items=[...document.querySelectorAll('#f-items input:checked')].map(i=>i.value);d.styles=styleData();localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+if(saved){fields.forEach(id=>{if(saved[id]!=null)$('#'+id).value=saved[id];});document.querySelectorAll('#f-items input').forEach(i=>i.checked=(saved.items||[]).includes(i.value));$('#f-prod').checked=!!saved.prod;}
+const restored=saved&&Array.isArray(saved.styles)&&saved.styles.length?saved.styles:[{}];
+restored.forEach(d=>addStyle(d));
+const syncQty=()=>{const on=$('#f-prod').checked;$('#f-qty').disabled=!on;$('#f-design').disabled=on;$('#f-design').parentElement.style.opacity=on?.45:'';};syncQty();$('#f-prod').addEventListener('change',syncQty);
+$('#qf').addEventListener('input',save);
+const unbad=e=>{const w=e.target.closest('.bad');if(w){w.classList.remove('bad');w.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));}const p=e.target.closest('#qf > div, #qf .row > div, #qf .blk');if(p){p.classList.remove('bad');p.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));}};
+$('#qf').addEventListener('input',unbad);$('#qf').addEventListener('change',unbad);$('#qf').addEventListener('change',save);
+
+$('#qf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>$('#'+id).value.trim();
+  const its=[...document.querySelectorAll('#f-items input:checked')].map(i=>i.value);
+  const prodOn=$('#f-prod').checked;
+  const checks=[
+    ['이름',$('#f-name'),!!v('f-name')],
+    ['연락처',$('#f-tel'),/[0-9]{2,}.*[0-9]{3,}/.test(v('f-tel'))],
+    ['이메일',$('#f-email'),/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('f-email'))],
+    ['품목',$('#f-items'),its.length>0],
+    ...(prodOn?[...document.querySelectorAll('.sty')].flatMap((st,i)=>[[`스타일 ${i+1} 디자인 컬러 수`,st.querySelector('.s-colors'),parseInt(st.querySelector('.s-colors').value,10)>0],[`스타일 ${i+1} 사이즈별 수량`,st.querySelector('.sizes'),styleTotal(st)>0]]):[]),
+    ['참고 이미지',$('#f-files').closest('.drop'),$('#f-files').files.length>0],
+    ['상세 내용',$('#f-msg'),!!v('f-msg')],
+    ['카카오톡 ID 선택 동의',$('#f-kakao-ok').closest('.mini'),!v('f-kakao')||$('#f-kakao-ok').checked],
+    ['개인정보 안내 확인',$('#f-agree').closest('.agree'),$('#f-agree').checked]
+  ];
+  document.querySelectorAll('#qf .bad').forEach(x=>x.classList.remove('bad'));
+  const bad=checks.filter(c=>!c[2]);
+  if(bad.length){
+    bad.forEach(c=>{c[1].classList.add('bad');const w=c[1].closest('#qf > div, #qf .row > div, #qf .blk');if(w)w.classList.add('bad');});
+    $('#f-err').textContent=bad.map(c=>c[0]).join(', ')+' 항목을 입력해 주세요.';
+    const f=bad[0][1];f.scrollIntoView({block:'center',behavior:'smooth'});
+    const fo=f.matches('input,textarea,select')?f:f.querySelector('input');if(fo)setTimeout(()=>fo.focus({preventScroll:true}),300);
+    return;
+  }
+  $('#f-err').textContent='';
+  const prod=$('#f-prod').checked;
+  const styleLines=!prod?[]:[...document.querySelectorAll('.sty')].flatMap((st,i)=>{
+    const q=st.querySelector.bind(st);const fl=q('.s-sketch').files.length;
+    const sz=[...st.querySelectorAll('.s-sz')].filter(x=>parseInt(x.value,10)>0).map(x=>`${x.dataset.s} ${parseInt(x.value,10)}`).join(', ');
+    return[`[스타일 ${i+1}]`,`  디자인 컬러 수: ${q('.s-colors').value||'-'}`,`  희망 공임: ${q('.s-wage').value.trim()||'-'}${q('.s-finish').checked?' (완성 포함)':''}`,`  도식화·견본 사진·작업지시서: ${fl?fl+'개':'없음'}`,`  사이즈별 수량: ${sz} (총 ${styleTotal(st)}장)`];
+  });
+  const n=$('#f-files').files.length;
+  const lines=[
+    `이름/단체: ${v('f-name')}`,`연락처: ${v('f-tel')}`+(v('f-kakao')?` / 카톡 ${v('f-kakao')}`:''),`이메일: ${v('f-email')||'-'}`,
+    `품목: ${its.join(', ')}`,
+    `생산만 의뢰: ${prod?'예':'아니요'}`,...(prod?[`스타일 수: ${document.querySelectorAll('.sty').length}개 / 전체 수량 ${total()}장`,...styleLines]:[]),...(prod?[]:[`디자인: ${v('f-design')}`]),
+    `참고 이미지: ${n?n+'장':'없음'}`,
+    `상세 내용: ${v('f-msg')||'-'}`
+  ];
+  const body=lines.join('\n');
+  $('#done-text').textContent=body;
+  const show=ok=>{
+    $('#done-h').textContent=ok?'문의가 접수됐어요':'메일로 한 번만 더 보내주세요';
+    $('#done-p').textContent=ok?'확인 후 남겨주신 연락처로 연락드릴게요. 보내신 내용은 아래와 같아요.':'자동 전송이 되지 않았어요. 아래 버튼으로 메일을 보내시거나 내용을 복사해 카카오톡으로 보내주세요. 받는 주소: '+OWNER_EMAIL;
+    const m=$('#mail');m.hidden=ok;m.href='mailto:'+OWNER_EMAIL+'?subject='+encodeURIComponent('[견적문의] '+v('f-name'))+'&body='+encodeURIComponent(body);
+    $('#qf').style.display='none';$('#done').classList.add('on');$('#done').scrollIntoView({block:'start'});
+  };
+  if(!ACCESS_KEY){show(false);return;}
+  const fd=new FormData();
+  fd.append('access_key',ACCESS_KEY);fd.append('subject','[견적문의] '+v('f-name')+' / '+its.join(', '));
+  fd.append('from_name','홈페이지 견적문의');if(v('f-email'))fd.append('replyto',v('f-email'));
+  fd.append('message',body);
+  const b=$('#send');b.disabled=true;b.textContent='보내는 중...';
+  fetch('https://api.web3forms.com/submit',{method:'POST',body:fd}).then(r=>r.json()).then(j=>{show(!!j.success);if(j.success)try{localStorage.removeItem(KEY)}catch(e){}}).catch(()=>show(false)).finally(()=>{b.disabled=!$('#f-agree').checked;b.textContent='견적 문의 보내기';});
+});
+const syncSend=()=>{$('#send').disabled=!$('#f-agree').checked;};syncSend();$('#f-agree').addEventListener('change',syncSend);
+const pv=$('#privacy');
+document.querySelectorAll('.open-privacy').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();try{pv.showModal();}catch(err){pv.setAttribute('open','');}}));
+$('#pv-close').addEventListener('click',()=>pv.close());
+pv.addEventListener('click',e=>{if(e.target===pv)pv.close();});
+$('#edit').addEventListener('click',()=>{$('#done').classList.remove('on');$('#qf').style.display='';});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#done-text').textContent);$('#copy').textContent='복사했어요';}catch(e){$('#copy').textContent='복사가 안 돼요. 직접 선택해 주세요';}});
+}
+</script>
+</body>
+</html>
