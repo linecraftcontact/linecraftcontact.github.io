@@ -305,7 +305,7 @@ footer b{color:#fff;font:700 18px "Noto Sans KR",sans-serif;display:block;margin
         </div>
         <div class="row">
           <div><label for="f-email">이메일 <span class="req">*</span></label><input type="email" id="f-email" autocomplete="email" placeholder="견적서를 받을 메일"></div>
-          <div><label for="f-kakao">카카오톡 ID <span class="note" style="font-weight:400">필수 입력 항목이 아닙니다</span></label><input type="text" id="f-kakao" placeholder="선택 입력"><label class="mini kk"><input type="checkbox" id="f-kakao-ok">(선택) 카카오톡 ID 수집·이용에 동의합니다</label></div>
+          <div><label for="f-kakao">카카오톡 ID <span class="note" style="font-weight:400">필수 입력 항목이 아닙니다</span></label><input type="text" id="f-kakao" placeholder="선택 입력"><label class="mini kk"><input type="checkbox" id="f-kakao-ok">(선택) 카카오톡 ID 수집·이용에 동의합니다</label><span class="note" style="display:block;font-weight:400">체크하지 않으면 카카오톡 ID는 보내지 않고 이메일·연락처로 연락드려요.</span></div>
         </div>
         <div><span class="lbl">품목 <span class="req">*</span> <span class="note">여러 개 선택할 수 있어요</span></span>
           <div class="chips" id="f-items"></div></div>
@@ -475,7 +475,6 @@ $('#qf').addEventListener('submit',e=>{
     ...(prodOn?[...document.querySelectorAll('.sty')].flatMap((st,i)=>[[`스타일 ${i+1} 디자인 컬러 수`,st.querySelector('.s-colors'),parseInt(st.querySelector('.s-colors').value,10)>0],[`스타일 ${i+1} 사이즈별 수량`,st.querySelector('.sizes'),styleTotal(st)>0]]):[]),
     ['참고 이미지',$('#f-files').closest('.drop'),$('#f-files').files.length>0],
     ['상세 내용',$('#f-msg'),!!v('f-msg')],
-    ['카카오톡 ID 선택 동의',$('#f-kakao-ok').closest('.mini'),!v('f-kakao')||$('#f-kakao-ok').checked],
     ['개인정보 안내 확인',$('#f-agree').closest('.agree'),$('#f-agree').checked]
   ];
   document.querySelectorAll('#qf .bad').forEach(x=>x.classList.remove('bad'));
@@ -496,7 +495,7 @@ $('#qf').addEventListener('submit',e=>{
   });
   const n=$('#f-files').files.length;
   const lines=[
-    `이름/단체: ${v('f-name')}`,`연락처: ${v('f-tel')}`+(v('f-kakao')?` / 카톡 ${v('f-kakao')}`:''),`이메일: ${v('f-email')||'-'}`,
+    `이름/단체: ${v('f-name')}`,`연락처: ${v('f-tel')}`+(v('f-kakao')&&$('#f-kakao-ok').checked?` / 카톡 ${v('f-kakao')}`:''),`이메일: ${v('f-email')||'-'}`,
     `품목: ${its.join(', ')}`,
     `생산만 의뢰: ${prod?'예':'아니요'}`,...(prod?[`스타일 수: ${document.querySelectorAll('.sty').length}개 / 전체 수량 ${total()}장`,...styleLines]:[]),...(prod?[]:[`디자인: ${v('f-design')}`]),
     `참고 이미지: ${n?n+'장':'없음'}`,
