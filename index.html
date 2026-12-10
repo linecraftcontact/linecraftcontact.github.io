@@ -151,6 +151,7 @@ textarea{min-height:120px;resize:vertical}
 .qty[disabled]{opacity:.45}
 .qty:not([disabled]) .qoff{display:none}
 .qty .qoff{margin-top:10px}
+.won{position:relative}.won input{padding-right:40px;text-align:right}.won span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
 .total b{color:var(--ind);font-size:20px}
 .drop{border:1px dashed var(--chalk);border-radius:4px;padding:18px;text-align:center;color:var(--mute);position:relative}
 .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
@@ -431,7 +432,7 @@ const addStyle=(d={})=>{
   st.innerHTML=`<div class="sty-h"><h4>스타일 <span class="sn"></span></h4><button type="button" class="sty-del">스타일 삭제</button></div>
   <div class="row">
     <div><label for="c-${k}">디자인 컬러 수 <span class="req">*</span></label><input type="number" class="s-colors" id="c-${k}" min="1" inputmode="numeric" placeholder="예: 2"></div>
-    <div><div class="wl"><label for="w-${k}">희망 공임</label><label class="mini"><input type="checkbox" class="s-finish">완성 포함</label></div><input type="text" class="s-wage" id="w-${k}" placeholder="예: 장당 15,000원"></div>
+    <div><div class="wl"><label for="w-${k}">희망 공임</label><label class="mini"><input type="checkbox" class="s-finish">완성 포함</label></div><div class="won"><input type="text" class="s-wage" id="w-${k}" inputmode="numeric" placeholder="예: 15,000"><span>원</span></div></div>
   </div>
   <div class="blk"><span class="lbl">도식화 또는 견본 사진</span>
     <div class="drop"><input type="file" class="s-sketch" accept="image/*,.pdf,.xls,.xlsx,.ai,.psd" multiple aria-label="도식화, 견본 사진 또는 작업지시서 올리기">도식화나 견본 사진 또는 작업지시서를 끌어다 놓거나 눌러서 올려주세요</div>
@@ -441,7 +442,8 @@ const addStyle=(d={})=>{
     <p class="total">이 스타일 수량 <b class="s-total">0</b>장</p></div>`;
   $('#styles').appendChild(st);
   if(d.colors)st.querySelector('.s-colors').value=d.colors;
-  if(d.wage)st.querySelector('.s-wage').value=d.wage;
+  const wg=st.querySelector('.s-wage');const fmt=()=>{const n=wg.value.replace(/[^0-9]/g,'').replace(/^0+(?=\d)/,'').slice(0,9);wg.value=n?Number(n).toLocaleString('ko-KR'):'';};wg.addEventListener('input',fmt);
+  if(d.wage){wg.value=d.wage;fmt();}
   st.querySelector('.s-finish').checked=!!d.finish;
   st.querySelectorAll('.s-sz').forEach(i=>{if(d.sz&&d.sz[i.dataset.s])i.value=d.sz[i.dataset.s];});
   uploader(st.querySelector('.s-sketch'),st.querySelector('.thumbs'));
@@ -497,7 +499,7 @@ $('#qf').addEventListener('submit',e=>{
   const styleLines=!prod?[]:[...document.querySelectorAll('.sty')].flatMap((st,i)=>{
     const q=st.querySelector.bind(st);const fl=q('.s-sketch').files.length;
     const sz=[...st.querySelectorAll('.s-sz')].filter(x=>parseInt(x.value,10)>0).map(x=>`${x.dataset.s} ${parseInt(x.value,10)}`).join(', ');
-    return[`[스타일 ${i+1}]`,`  디자인 컬러 수: ${q('.s-colors').value||'-'}`,`  희망 공임: ${q('.s-wage').value.trim()||'-'}${q('.s-finish').checked?' (완성 포함)':''}`,`  도식화·견본 사진·작업지시서: ${fl?fl+'개':'없음'}`,`  사이즈별 수량: ${sz} (총 ${styleTotal(st)}장)`];
+    return[`[스타일 ${i+1}]`,`  디자인 컬러 수: ${q('.s-colors').value||'-'}`,`  희망 공임: ${q('.s-wage').value.trim()?'장당 '+q('.s-wage').value.trim()+'원':'-'}${q('.s-finish').checked?' (완성 포함)':''}`,`  도식화·견본 사진·작업지시서: ${fl?fl+'개':'없음'}`,`  사이즈별 수량: ${sz} (총 ${styleTotal(st)}장)`];
   });
   const n=$('#f-files').files.length;
   const lines=[
