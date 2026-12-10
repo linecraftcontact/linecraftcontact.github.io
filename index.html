@@ -313,16 +313,17 @@ footer b{color:#fff;font:700 18px "Noto Sans KR",sans-serif;display:block;margin
         <fieldset class="qty" id="f-qty" disabled>
           <div id="styles"></div>
           <div class="sty-foot"><button type="button" class="btn b5" id="add-style">+ 스타일 추가</button><p class="total" id="all-total">전체 수량 <b id="f-total">0</b>장</p></div>
+          <div class="pnote" style="margin-top:16px"><label for="f-pnote">문의사항 <span class="note" style="font-weight:400">선택</span></label><textarea id="f-pnote" placeholder="생산 관련해 궁금한 점이나 요청사항을 자유롭게 적어주세요"></textarea></div>
           <p class="note qoff">위 항목을 체크하면 스타일별로 디자인 컬러 수, 희망 공임, 도식화·견본 사진, 사이즈별 수량을 입력할 수 있어요</p>
         </fieldset>
         <div>
           <div><label for="f-design">디자인 준비 상태</label>
             <select id="f-design"><option>완성된 디자인 파일이 있어요</option><option>로고나 스케치 정도만 있어요</option><option>참고 사진만 있어요</option><option>아직 없어요, 함께 정하고 싶어요</option></select></div>
         </div>
-        <div><span class="lbl">참고 이미지 <span class="req">*</span></span>
+        <div><span class="lbl">참고 이미지 <span class="req">*</span><span class="note popt" style="font-weight:400" hidden>생산만 의뢰 시 선택</span></span>
           <div class="drop"><input type="file" id="f-files" accept="image/*" multiple aria-label="참고 이미지 올리기">이미지를 끌어다 놓거나 눌러서 올려주세요</div>
           <div class="thumbs" id="f-thumbs"></div></div>
-        <div><label for="f-msg">상세 내용 <span class="req">*</span></label><textarea id="f-msg" placeholder="원하는 느낌, 색상, 예산 등을 자유롭게 적어주세요"></textarea></div>
+        <div><label for="f-msg">상세 내용 <span class="req">*</span><span class="note popt" style="font-weight:400" hidden>생산만 의뢰 시 선택</span></label><textarea id="f-msg" placeholder="원하는 느낌, 색상, 예산 등을 자유롭게 적어주세요"></textarea></div>
         <div class="consent">
           <label class="agree"><input type="checkbox" id="f-agree"><span>개인정보 수집·이용 안내를 확인했습니다. <span class="req">*</span></span></label>
           <details><summary>내용 보기</summary>
@@ -455,14 +456,14 @@ $('#add-style').addEventListener('click',()=>{const st=addStyle();st.querySelect
 uploader($('#f-files'),$('#f-thumbs'));
 
 const KEY='quote-draft-v1';
-const fields=['f-name','f-tel','f-email','f-kakao','f-design','f-msg'];
+const fields=['f-name','f-tel','f-email','f-kakao','f-design','f-msg','f-pnote'];
 const styleData=()=>[...document.querySelectorAll('.sty')].map(st=>{const sz={};st.querySelectorAll('.s-sz').forEach(i=>{if(i.value)sz[i.dataset.s]=i.value;});return{colors:st.querySelector('.s-colors').value,wage:st.querySelector('.s-wage').value,finish:st.querySelector('.s-finish').checked,sz};});
 function save(){try{const d={};fields.forEach(id=>d[id]=$('#'+id).value);d.prod=$('#f-prod').checked;d.items=[...document.querySelectorAll('#f-items input:checked')].map(i=>i.value);d.styles=styleData();localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
 let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
 if(saved){fields.forEach(id=>{if(saved[id]!=null)$('#'+id).value=saved[id];});document.querySelectorAll('#f-items input').forEach(i=>i.checked=(saved.items||[]).includes(i.value));$('#f-prod').checked=!!saved.prod;}
 const restored=saved&&Array.isArray(saved.styles)&&saved.styles.length?saved.styles:[{}];
 restored.forEach(d=>addStyle(d));
-const syncQty=()=>{const on=$('#f-prod').checked;$('#f-qty').disabled=!on;$('#f-design').disabled=on;$('#f-design').parentElement.style.opacity=on?.45:'';};syncQty();$('#f-prod').addEventListener('change',syncQty);
+const syncQty=()=>{const on=$('#f-prod').checked;$('#f-qty').disabled=!on;$('#f-design').disabled=on;$('#f-design').parentElement.style.opacity=on?.45:'';[$('#f-files').closest('div').parentElement.querySelector('.lbl'),$('label[for=f-msg]')].forEach(l=>{l.querySelector('.req').hidden=on;l.querySelector('.popt').hidden=!on;});};syncQty();$('#f-prod').addEventListener('change',syncQty);
 $('#qf').addEventListener('input',save);
 const unbad=e=>{const w=e.target.closest('.bad');if(w){w.classList.remove('bad');w.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));}const p=e.target.closest('#qf > div, #qf .row > div, #qf .blk');if(p){p.classList.remove('bad');p.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));}};
 $('#qf').addEventListener('input',unbad);$('#qf').addEventListener('change',unbad);$('#qf').addEventListener('change',save);
@@ -478,8 +479,8 @@ $('#qf').addEventListener('submit',e=>{
     ['이메일',$('#f-email'),/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('f-email'))],
     ['품목',$('#f-items'),its.length>0],
     ...(prodOn?[...document.querySelectorAll('.sty')].flatMap((st,i)=>[[`스타일 ${i+1} 디자인 컬러 수`,st.querySelector('.s-colors'),parseInt(st.querySelector('.s-colors').value,10)>0],[`스타일 ${i+1} 사이즈별 수량`,st.querySelector('.sizes'),styleTotal(st)>0]]):[]),
-    ['참고 이미지',$('#f-files').closest('.drop'),$('#f-files').files.length>0],
-    ['상세 내용',$('#f-msg'),!!v('f-msg')],
+    ['참고 이미지',$('#f-files').closest('.drop'),prodOn||$('#f-files').files.length>0],
+    ['상세 내용',$('#f-msg'),prodOn||!!v('f-msg')],
     ['개인정보 안내 확인',$('#f-agree').closest('.agree'),$('#f-agree').checked]
   ];
   document.querySelectorAll('#qf .bad').forEach(x=>x.classList.remove('bad'));
@@ -502,7 +503,7 @@ $('#qf').addEventListener('submit',e=>{
   const lines=[
     `이름/단체: ${v('f-name')}`,`연락처: ${v('f-tel')}`+(v('f-kakao')&&$('#f-kakao-ok').checked?` / 카톡 ${v('f-kakao')}`:''),`이메일: ${v('f-email')||'-'}`,
     `품목: ${its.join(', ')}`,
-    `생산만 의뢰: ${prod?'예':'아니요'}`,...(prod?[`스타일 수: ${document.querySelectorAll('.sty').length}개 / 전체 수량 ${total()}장`,...styleLines]:[]),...(prod?[]:[`디자인: ${v('f-design')}`]),
+    `생산만 의뢰: ${prod?'예':'아니요'}`,...(prod?[`스타일 수: ${document.querySelectorAll('.sty').length}개 / 전체 수량 ${total()}장`,...styleLines,`생산 문의사항: ${v('f-pnote')||'-'}`]:[]),...(prod?[]:[`디자인: ${v('f-design')}`]),
     `참고 이미지: ${n?n+'장':'없음'}`,
     `상세 내용: ${v('f-msg')||'-'}`
   ];
