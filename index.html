@@ -526,7 +526,7 @@ $('#qf').addEventListener('submit',e=>{
     add('_subject','[견적문의] '+v('f-name')+' / '+its.join(', '));add('_captcha','false');add('_template','box');add('_next',back+'?sent=1#quote');add('_honey','');
     add('이름',v('f-name'));add('email',v('f-email'));add('문의 내용',body);
     list.forEach(([nm,file])=>{const x=document.createElement('input');x.type='file';x.name=nm;const dt=new DataTransfer();dt.items.add(file);x.files=dt.files;f.appendChild(x);});
-    try{sessionStorage.setItem('quote-sent',body);}catch(e){}
+    try{sessionStorage.setItem('quote-sent',body);localStorage.removeItem(KEY);}catch(e){}
     document.body.appendChild(f);f.submit();
   }).catch(()=>{b.disabled=false;b.textContent='견적 문의 보내기';show(false);});
 });
