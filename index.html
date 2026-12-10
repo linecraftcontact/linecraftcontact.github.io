@@ -89,6 +89,16 @@ nav .btn{min-height:40px;padding:0 16px;font-size:14px}
 .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,20px)}
 .case{margin:0;background:#fff}
 .case img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#fff}
+.cs{position:relative}
+.cs-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cs-track::-webkit-scrollbar{display:none}
+.cs-track img{flex:0 0 100%;scroll-snap-align:start}
+.cs-btn{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#ffffffe6;color:var(--ink);font-size:26px;line-height:36px;padding:0;cursor:pointer;box-shadow:0 1px 4px #0000001a}
+.cs-btn:hover{background:#fff;border-color:var(--ink)}
+.cs-btn.prev{left:8px}.cs-btn.next{right:8px}
+.cs-btn[hidden]{display:none}
+.cs-n{position:absolute;right:10px;bottom:8px;font-size:12px;color:var(--mute);background:#ffffffd9;border-radius:10px;padding:1px 8px}
+@media(max-width:600px){.cs-btn{width:28px;height:28px;font-size:19px;line-height:24px}.cs-n{font-size:11px;padding:0 6px}.cs-btn.prev{left:4px}.cs-btn.next{right:4px}}
 .case figcaption{padding:10px 4px 4px;font-size:15px;color:var(--ink);text-align:center}
 .case{background:var(--card);overflow:hidden}
 .case .ph-img{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
@@ -404,8 +414,17 @@ const OWNER_EMAIL='linecraft_contact@naver.com';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const cases=[[4,'핸드메이드 코트'],[8,'코트'],[2,'자켓'],[6,'자켓'],[3,'퀼팅 자켓'],[1,'블라우스'],[5,'스커트'],[7,'맨투맨'],[9,'티셔츠']];
-$('#cases-list').innerHTML=cases.map(([i,n])=>`<figure class="case"><img src="img/case-${i}.jpg" alt="${esc(n)} 제작 사례" loading="lazy"><figcaption>${esc(n)}</figcaption></figure>`).join('');
+/* [품목명, [사진 번호...]] 첫 번째가 처음 보이는 사진, 오른쪽 화살표로 다음 사진 */
+const cases=[['핸드메이드 코트',[4,13,17]],['코트',[8,11,14]],['자켓',[2,10,12,15]],['자켓',[6,16,18]],['퀼팅 자켓',[3]],['블라우스',[1,19]],['스커트',[5]],['맨투맨',[7]],['티셔츠',[9]]];
+$('#cases-list').innerHTML=cases.map(([n,imgs])=>`<figure class="case"><div class="cs"><div class="cs-track">${imgs.map((i,k)=>`<img src="img/case-${i}.jpg" alt="${esc(n)} 제작 사례 ${k+1}" loading="lazy">`).join('')}</div>${imgs.length>1?`<button type="button" class="cs-btn prev" aria-label="이전 사진" hidden>‹</button><button type="button" class="cs-btn next" aria-label="다음 사진">›</button><span class="cs-n">1 / ${imgs.length}</span>`:''}</div><figcaption>${esc(n)}</figcaption></figure>`).join('');
+document.querySelectorAll('.cs').forEach(cs=>{
+  const tr=cs.querySelector('.cs-track'),pv=cs.querySelector('.prev'),nx=cs.querySelector('.next'),cnt=cs.querySelector('.cs-n');if(!pv)return;
+  const total=tr.children.length,idx=()=>Math.round(tr.scrollLeft/tr.clientWidth);
+  const upd=()=>{const i=idx();pv.hidden=i<=0;nx.hidden=i>=total-1;cnt.textContent=(i+1)+' / '+total;};
+  const go=d=>tr.scrollTo({left:(idx()+d)*tr.clientWidth,behavior:'smooth'});
+  pv.addEventListener('click',()=>go(-1));nx.addEventListener('click',()=>go(1));
+  let t;tr.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(upd,60);},{passive:true});addEventListener('resize',upd);upd();
+});
 
 const items=['다운', '핸드메이드 디자인', '코트', '자켓', '원피스', '블라우스', '스커트', '팬츠', '반팔 티셔츠', '긴팔 티셔츠', '맨투맨', '후드티', '후드집업', '모자', '가방', '기타'];
 $('#f-items').innerHTML=items.map((t,i)=>`<label class="chip" style="margin:0;font-weight:500"><input type="checkbox" id="it${i}" value="${esc(t)}"><span>${esc(t)}</span></label>`).join('');
