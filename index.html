@@ -15,7 +15,7 @@
    COLOUR white ground, dark brown ink and fields, warm linen panels, tan stitch accent
    TYPE Noto Sans KR 700 display + Noto Sans KR 400 text
    LAYOUT laptop: title and CTA across the top, sketch board full width below; phone: stacked, sketches 2x2 */
-:root{color-scheme:light;--bg:light-dark(#ffffff,#14100d);--ink:light-dark(#2b1f18,#f1ebe5);--mute:light-dark(#7a6b61,#b3a69c);--ind:light-dark(#3b2a20,#2a1e17);--ind2:light-dark(#6b4e3d,#c9a88f);--chalk:light-dark(#a07a5c,#c9a88f);--paper:light-dark(#e4e4e4,#1f1915);--line:light-dark(#e6ded6,#3a2f28);--card:light-dark(#ffffff,#1a1512)}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#14100d);--ink:light-dark(#222222,#f1ebe5);--mute:light-dark(#6e6e6e,#b3a69c);--ind:light-dark(#333333,#2a1e17);--ind2:light-dark(#555555,#c9a88f);--chalk:light-dark(#8c8c8c,#c9a88f);--paper:light-dark(#e4e4e4,#1f1915);--line:light-dark(#dddddd,#3a2f28);--card:light-dark(#ffffff,#1a1512)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -32,7 +32,7 @@ img{max-width:100%}
 .note{font-size:13px;color:var(--mute)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:4px;border:0;font:700 16px "Noto Sans KR",sans-serif;text-decoration:none;cursor:pointer}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-within,summary:focus-visible{outline:2px solid var(--ind2);outline-offset:2px}
-.b1{background:var(--ind);color:#fff}
+.b1{background:#3b2a20;color:#fff}
 .b1:hover{background:#5a4133}
 .btn:disabled{background:#cfc6bf;color:#fff;cursor:not-allowed}
 .b2{background:#fee500;color:#191600}
@@ -53,15 +53,15 @@ nav .btn{min-height:40px;padding:0 16px;font-size:14px}
 .hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.15}
 .hero p.lead{font-size:18px;color:var(--mute);font-weight:300;margin-top:16px;max-width:36em}
 .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
-.board{margin-top:clamp(32px,4vw,56px);background:#f6f2ee;padding:clamp(20px,3vw,40px) clamp(12px,3vw,32px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;color:#2b1f18;margin-bottom:clamp(40px,5vw,80px)}
+.board{margin-top:clamp(32px,4vw,56px);background:#f4f4f4;padding:clamp(20px,3vw,40px) clamp(12px,3vw,32px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;color:#222222;margin-bottom:clamp(40px,5vw,80px)}
 .sk{text-align:center}
 .sk svg{width:100%;height:auto;max-height:230px;display:block;margin:0 auto}
-.sk b{display:inline-block;margin-top:8px;font-size:14px;font-weight:500;color:#5a4a40;letter-spacing:.01em}
-.sk .g{fill:#fff;stroke:#3b2a20;stroke-width:1.6;stroke-linejoin:round}
-.sk .sh{fill:#3b2a20;opacity:.06}
-.sk .st{fill:none;stroke:#a07a5c;stroke-width:1.2;stroke-dasharray:4 4}
-.sk .ms{stroke:#a07a5c;stroke-width:1.4;fill:none}
-.sk .ms2{fill:#a07a5c}
+.sk b{display:inline-block;margin-top:8px;font-size:14px;font-weight:500;color:#555555;letter-spacing:.01em}
+.sk .g{fill:#fff;stroke:#333333;stroke-width:1.6;stroke-linejoin:round}
+.sk .sh{fill:#333333;opacity:.06}
+.sk .st{fill:none;stroke:#8c8c8c;stroke-width:1.2;stroke-dasharray:4 4}
+.sk .ms{stroke:#8c8c8c;stroke-width:1.4;fill:none}
+.sk .ms2{fill:#8c8c8c}
 @media(prefers-reduced-motion:no-preference){.sk svg{transition:transform .25s}.sk:hover svg{transform:translateY(-6px) rotate(-2deg)}}
 /* sections */
 .head{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:28px}
@@ -86,7 +86,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:14px}
 .case .ph-img{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
 .case .ph-img svg{width:62%;height:auto}
 .case .ph-img img{width:100%;height:100%;object-fit:cover;display:block}
-.case .ph-img i{position:absolute;left:10px;top:10px;font-style:normal;font-size:13px;background:#ffffffe6;color:#2b1f18;border-radius:3px;padding:2px 8px}
+.case .ph-img i{position:absolute;left:10px;top:10px;font-style:normal;font-size:13px;background:#ffffffe6;color:#222222;border-radius:3px;padding:2px 8px}
 .case .tx{padding:14px 16px 18px;display:grid;gap:6px}
 .case dl{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;font-size:14px;color:var(--mute)}
 .case dt{display:inline}.case dd{display:inline;margin:0 0 0 4px;color:var(--ink);white-space:nowrap}
@@ -181,14 +181,14 @@ textarea{min-height:120px;resize:vertical}
 .ptab th,.ptab td{border-top:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 .ptab th{width:8.5em;font-weight:700;white-space:nowrap}
 dialog#privacy{border:0;border-radius:6px;padding:0;max-width:min(720px,calc(100vw - 32px));max-height:85vh;color:var(--ink);background:var(--bg)}
-dialog#privacy::backdrop{background:#2b1f1899}
+dialog#privacy::backdrop{background:#22222299}
 .pv{padding:clamp(20px,4vw,36px);font-size:15px}
 .pv-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
 .pv h2{font-size:26px}
 .pv h3{font-size:16px;margin:20px 0 6px}
 .pv p{color:var(--mute)}
 .pv-x{width:44px;height:44px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
-footer{background:#2b1f18;color:#d9cdc4;font-size:14px}
+footer{background:#222222;color:#cfcfcf;font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
 footer b{color:#fff;font:700 18px "Noto Sans KR",sans-serif;display:block;margin-bottom:6px}
 .fab{position:fixed;right:16px;bottom:16px;z-index:20;border-radius:999px;box-shadow:0 4px 14px #0002}
