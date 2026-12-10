@@ -51,13 +51,13 @@ nav .btn{min-height:40px;padding:0 16px;font-size:14px}
 .hero{background:var(--bg);color:var(--ink);padding-top:clamp(28px,4vw,56px)}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
 .hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.3}
-.pen{position:relative;display:inline-block;white-space:nowrap}
-.pen svg{position:absolute;left:-2%;bottom:-.24em;width:104%;height:.42em;overflow:visible;pointer-events:none}
-.pen path{fill:none;stroke:#d7261e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.85;stroke-dasharray:420;stroke-dashoffset:420;animation:pen 0.9s .35s cubic-bezier(.6,.05,.3,1) forwards}
-.pen path+path{stroke-width:2.8;opacity:.7;animation-delay:1.05s;animation-duration:.7s}
+.ring{position:relative;display:inline-block}
+.ring svg{position:absolute;left:-5%;top:-14%;width:110%;height:126%;overflow:visible;pointer-events:none;z-index:-1}
+.ring path{fill:none;stroke:#ff3b3b;stroke-opacity:.38;stroke-width:16;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:4000;stroke-dashoffset:4000;animation:pen 1.3s .3s cubic-bezier(.55,.05,.3,1) forwards}
+.hero h1{position:relative;z-index:0}
 @keyframes pen{to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){.pen path{animation:none;stroke-dashoffset:0}}
-.hero p.lead{font-size:18px;color:var(--mute);font-weight:300;margin-top:16px;max-width:36em}
+@media(prefers-reduced-motion:reduce){.ring path{animation:none;stroke-dashoffset:0}}
+.hero p.lead{font-size:18px;color:var(--mute);font-weight:300;margin-top:clamp(28px,3.4vw,40px);max-width:36em}
 .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
 .board{margin-top:clamp(32px,4vw,56px);background:#f4f4f4;padding:clamp(20px,3vw,40px) clamp(12px,3vw,32px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;color:#222222;margin-bottom:clamp(40px,5vw,80px)}
 .sk{text-align:center}
@@ -228,7 +228,7 @@ footer b{color:#fff;font:700 18px "Noto Sans KR",sans-serif;display:block;margin
   <div class="in">
     <div class="top">
       <div>
-        <h1><span class="pen">어렵기만 한 의류 제작<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15 C 50 9, 110 8, 170 10 S 260 14, 297 8"/><path d="M14 20 C 80 15, 150 14, 222 16 S 275 18, 290 15"/></svg></span>,<br>당신의 든든한 파트너가 되어 드립니다</h1>
+        <h1><span class="ring">어렵기만 한 의류 제작,<br>당신의 든든한 파트너가 되어 드립니다<svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M70 30 C 150 4, 330 2, 384 46 C 412 72, 400 150, 330 180 C 250 204, 90 202, 30 168 C -6 146, -4 70, 40 42 C 70 22, 130 12, 190 10"/></svg></span></h1>
         <p class="lead">의류 제작에 대한 모든 것, 아래 양식에 원하는 복종을 적어주세요. 견적문의 버튼 및 카카오톡 상담을 통해 문의 주시면 영업일 기준 24시간 내로 담당자가 확인하여 연락드립니다.</p>
       </div>
       <div class="cta">
